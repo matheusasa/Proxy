@@ -16,7 +16,9 @@ services:
       retries: 5
 
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: claude-proxy-api
     restart: unless-stopped
     environment:
@@ -39,7 +41,9 @@ services:
       start_period: 10s
 
   front:
-    build: ./frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
     container_name: claude-proxy-front
     restart: unless-stopped
     depends_on:
