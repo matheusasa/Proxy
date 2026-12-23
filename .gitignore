@@ -1,0 +1,7 @@
+.env
+data/
+testando.rar
+__pycache__/
+*.pyc
+.venv/
+venv/
