@@ -23,10 +23,12 @@ Login padrão inicial: `admin` / `admin123` — troque `ADMIN_PASSWORD` no `.env
 
 Serviços (projeto `pedro-teste`):
 - `claude-proxy-db` — Postgres 16
-- `api` — backend FastAPI (Dockerfile em `backend/`)
-- `front` — React (Dockerfile em `frontend/`)
+- `api` — backend FastAPI (Dockerfile em `backend/`), porta 8082
+- `front` — React (Dockerfile em `frontend/`), porta 8081
 
 O front faz proxy de `/api` e `/v1` para o back via hostname do serviço.
+O `front` usa resolução lazy do hostname `api` (nginx `resolver 127.0.0.11`),
+então o container sobe mesmo antes do `api` estar pronto.
 
 ## Usar com o Claude CLI
 
